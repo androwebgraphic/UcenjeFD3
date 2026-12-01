@@ -25,6 +25,8 @@ import useAuth from './hooks/useAuth'
 import Login from './pages/login/Login'
 import Registracija from './pages/registracija/Registracija'
 import NadzornaPloca from './pages/NadzornaPloca'
+import LoadingSpinner from './components/LoadingSpinner'
+import PotvrdaModal from './components/PotvrdaModal'
 
 
 
@@ -33,10 +35,16 @@ function App() {
   const { isLoggedIn, authUser } = useAuth()
 
   return (
-    <Container>
-      <Izbornik />
-      <Container className='app'>
-        <Routes>
+    <>
+      <a href="#main-content" className="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-primary text-white z-3">
+        Preskoči na glavni sadržaj
+      </a>
+      <LoadingSpinner />
+      <PotvrdaModal />
+      <Container>
+        <Izbornik />
+        <Container as="main" id="main-content" className='app' tabIndex={-1}>
+          <Routes>
             <Route path={RouteNames.HOME} element={<Home />} />
 
             {isLoggedIn ? (
@@ -52,8 +60,8 @@ function App() {
                 <Route path={RouteNames.GRUPE} element={<GrupaPregled />} />
                 <Route path={RouteNames.GRUPE_NOVI} element={<GrupaNovi />} />
                 <Route path={RouteNames.GRUPE_PROMJENA} element={<GrupaPromjena />} />
-                
-                
+
+
                 {authUser.uloga === 'admin' && (
                   <>
                     <Route path={RouteNames.OPERATERI} element={<OperaterPregled />} />
@@ -64,7 +72,7 @@ function App() {
                   </>
                 )}
 
-                
+
                 <Route path={RouteNames.APLIKACIJE_POLAZNIKA} element={<AplikacijePolaznika />} />
                 <Route path={RouteNames.RASPORED} element={<Raspored />} />
 
@@ -76,10 +84,14 @@ function App() {
               </>
             )}
           </Routes>
+        </Container>
+        <footer aria-label="Podnožje stranice">
+          <hr />
+          <p className="text-center text-muted small mb-0">&copy; {IME_APLIKACIJE}</p>
+        </footer>
       </Container>
-      <hr />
-      &copy; {IME_APLIKACIJE}
-    </Container>
+    </>
+
   )
 }
 
